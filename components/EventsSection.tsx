@@ -67,10 +67,10 @@ export default function EventsSection() {
             className="font-display text-3xl md:text-4xl lg:text-5xl font-black leading-tight tracking-tight"
             style={{ color: "var(--text-primary)" }}
           >
-            Upcoming Open Houses
+            Coming Up
           </h2>
           <p className="mt-3 text-base max-w-xl" style={{ color: "var(--text-muted)" }}>
-            Come see the school in person. Meet the team, tour our facility, and get all your questions answered.
+            Join us at the school.
           </p>
         </motion.div>
 
@@ -164,17 +164,6 @@ export default function EventsSection() {
             );
           })}
         </div>
-
-        {/* Footnote */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.5 }}
-          className="mt-6 text-sm text-center"
-          style={{ color: "var(--text-muted)", opacity: 0.6 }}
-        >
-          All information nights start at 6:00 PM · 3650 North Nevada Ave · Enter on the west side at the CSST entrance
-        </motion.p>
 
       </div>
     </section>
