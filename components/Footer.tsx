@@ -38,7 +38,7 @@ export default function Footer() {
         <div className="relative max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
             <p className="text-xs font-medium tracking-[0.25em] uppercase mb-2" style={{ color: `rgba(var(--accent-rgb), 0.6)` }}>
-              Now Enrolling — 2026–2027
+              Now Enrolling — 2027–2028
             </p>
             <h3 className="font-display text-3xl md:text-4xl font-black" style={{ color: "var(--text-primary)" }}>
               Applications Are Open.

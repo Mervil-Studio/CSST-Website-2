@@ -22,7 +22,7 @@ const stats = [
   {
     display: "400+",
     label: "Students at Full Build-Out",
-    hover: "Now enrolling · Applications open for 2026–2027",
+    hover: "Now enrolling · Applications open for 2027–2028",
   },
 ];
 

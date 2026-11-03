@@ -163,7 +163,7 @@ export default function HeroSection() {
                 style={{ borderColor: "rgba(52,211,153,0.30)", background: "rgba(52,211,153,0.08)", color: "#34D399" }}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#34D399] animate-pulse" />
-                Now Enrolling — 2026–2027
+                Now Enrolling — 2027–2028
               </div>
               {trustBadges.map(({ icon: Icon, label }) => (
                 <div key={label}
