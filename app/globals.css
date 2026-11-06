@@ -14,9 +14,10 @@
   --bg-nav:        rgba(244, 253, 255, 0.97);
   --text-primary:  #0C2027;
   --text-muted:    #1C5068;
-  --accent:        #0891B2;
-  --accent-dim:    #0E7490;
-  --accent-rgb:    8, 145, 178;
+  --accent:        #0D6E88;
+  --accent-dim:    #155E75;
+  --accent-rgb:    13, 110, 136;
+  --on-accent:     #ffffff;
   --border-subtle: rgba(8, 145, 178, 0.10);
   --border-accent: rgba(8, 145, 178, 0.22);
   --border-strong: rgba(8, 145, 178, 0.42);
@@ -40,6 +41,7 @@
   --accent:        #34D399;
   --accent-dim:    #10B981;
   --accent-rgb:    52, 211, 153;
+  --on-accent:     #000000;
   --border-subtle: rgba(52, 211, 153, 0.08);
   --border-accent: rgba(52, 211, 153, 0.18);
   --border-strong: rgba(52, 211, 153, 0.35);
@@ -63,6 +65,7 @@
   --accent:        #00D4FF;
   --accent-dim:    #00A8CC;
   --accent-rgb:    0, 212, 255;
+  --on-accent:     #000000;
   --border-subtle: rgba(0, 212, 255, 0.08);
   --border-accent: rgba(0, 212, 255, 0.18);
   --border-strong: rgba(0, 212, 255, 0.35);
@@ -83,9 +86,10 @@
   --bg-nav:        rgba(255, 251, 245, 0.97);
   --text-primary:  #1A0F00;
   --text-muted:    #6B4A1A;
-  --accent:        #EA580C;
-  --accent-dim:    #C2410C;
-  --accent-rgb:    234, 88, 12;
+  --accent:        #C2410C;
+  --accent-dim:    #9A3412;
+  --accent-rgb:    194, 65, 12;
+  --on-accent:     #ffffff;
   --border-subtle: rgba(234, 88, 12, 0.10);
   --border-accent: rgba(234, 88, 12, 0.20);
   --border-strong: rgba(234, 88, 12, 0.40);
@@ -106,9 +110,10 @@
   --bg-nav:        rgba(244, 253, 255, 0.97);
   --text-primary:  #0C2027;
   --text-muted:    #1C5068;
-  --accent:        #0891B2;
-  --accent-dim:    #0E7490;
-  --accent-rgb:    8, 145, 178;
+  --accent:        #0D6E88;
+  --accent-dim:    #155E75;
+  --accent-rgb:    13, 110, 136;
+  --on-accent:     #ffffff;
   --border-subtle: rgba(8, 145, 178, 0.10);
   --border-accent: rgba(8, 145, 178, 0.22);
   --border-strong: rgba(8, 145, 178, 0.42);
@@ -220,3 +225,179 @@ body {
 
 .animate-float      { animation: float 6s ease-in-out infinite; }
 .animate-pulse-cyan { animation: pulse-cyan 2s ease-in-out infinite; }
+
+/* ── SKIP LINK ────────────────────────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4.5rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: #0C4A6E;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 1rem;
+  outline: 3px solid #0B1214;
+  outline-offset: 3px;
+}
+
+/* ── ACCESSIBILITY VIEW ───────────────────────────────────────────────────── */
+/* Sits on top of whichever pathway skin is active. html + attribute beats    */
+/* a theme attribute, so the four skins stay untouched until this is on.      */
+html[data-a11y="true"],
+.a11y-page {
+  --bg-primary:    #FFFFFF;
+  --bg-secondary:  #F4F6F7;
+  --bg-card:       #FFFFFF;
+  --bg-elevated:   #E6EBED;
+  --bg-nav:        rgba(255, 255, 255, 0.98);
+  --text-primary:  #0B1214;
+  --text-muted:    #1B333C;
+  --accent:        #0C4A6E;
+  --accent-dim:    #08344F;
+  --accent-rgb:    12, 74, 110;
+  --on-accent:     #ffffff;
+  --border-subtle: rgba(12, 74, 110, 0.28);
+  --border-accent: rgba(12, 74, 110, 0.5);
+  --border-strong: #0C4A6E;
+  --glow:          transparent;
+  --shadow-glow:   none;
+  --grid-line:     transparent;
+  --scrollbar-thumb:       #1B333C;
+  --scrollbar-thumb-hover: #0B1214;
+  color-scheme: light;
+  font-size: 112.5%;
+  scroll-behavior: auto;
+}
+
+html[data-a11y="true"] body {
+  line-height: 1.6;
+}
+
+html[data-a11y="true"] .font-display,
+.a11y-page .font-display {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif !important;
+  letter-spacing: -0.01em !important;
+}
+
+html[data-a11y="true"] .text-\[9px\],
+html[data-a11y="true"] .text-\[10px\],
+html[data-a11y="true"] .text-\[11px\] {
+  font-size: 0.875rem !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.45 !important;
+}
+
+html[data-a11y="true"] p,
+html[data-a11y="true"] li,
+html[data-a11y="true"] h1,
+html[data-a11y="true"] h2,
+html[data-a11y="true"] h3,
+html[data-a11y="true"] h4,
+html[data-a11y="true"] a,
+html[data-a11y="true"] button,
+html[data-a11y="true"] label,
+html[data-a11y="true"] span {
+  opacity: 1 !important;
+}
+
+html[data-a11y="true"] footer p,
+html[data-a11y="true"] footer span,
+html[data-a11y="true"] footer a,
+html[data-a11y="true"] footer h3,
+html[data-a11y="true"] footer h4,
+html[data-a11y="true"] footer li {
+  color: #1B333C !important;
+}
+
+html[data-a11y="true"] a[style*="background: var(--accent)"],
+html[data-a11y="true"] a[style*="background:var(--accent)"],
+html[data-a11y="true"] button[style*="background: var(--accent)"],
+html[data-a11y="true"] button[style*="background:var(--accent)"] {
+  background-color: #0C4A6E !important;
+  color: #ffffff !important;
+}
+
+html[data-a11y="true"] [style*="color: rgba(var(--accent-rgb)"],
+html[data-a11y="true"] [style*="color:rgba(var(--accent-rgb)"] {
+  color: #0C4A6E !important;
+}
+
+html[data-a11y="true"] [style*="34D399"],
+html[data-a11y="true"] [style*="34d399"] {
+  color: #065F46 !important;
+  border-color: #065F46 !important;
+}
+
+html[data-a11y="true"] :focus-visible,
+.a11y-page :focus-visible {
+  outline: 3px solid #0C4A6E !important;
+  outline-offset: 3px !important;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--chrome-h, 160px) + var(--announce-h, 0px) + 8px);
+}
+
+html[data-a11y="true"] *,
+html[data-a11y="true"] *::before,
+html[data-a11y="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-a11y="true"] canvas {
+  display: none !important;
+}
+
+/* ── WCAG 2.1 AA, every pathway ──────────────────────────────────────────── */
+/* Faded accent text and resting opacity fail 1.4.3. Full accent and body    */
+/* text already clear the 4.5:1 line once the light-theme accents are dark   */
+/* enough. Entrance animations still use opacity: 0 and opacity: 1.          */
+[style*="color: rgba(var(--accent-rgb)"],
+[style*="color:rgba(var(--accent-rgb)"] {
+  color: var(--accent) !important;
+}
+
+p[style*="opacity: 0."],
+p[style*="opacity:0."],
+span[style*="opacity: 0."],
+span[style*="opacity:0."],
+a[style*="opacity: 0."],
+a[style*="opacity:0."],
+li[style*="opacity: 0."],
+li[style*="opacity:0."],
+label[style*="opacity: 0."],
+label[style*="opacity:0."],
+h1[style*="opacity: 0."],
+h2[style*="opacity: 0."],
+h3[style*="opacity: 0."],
+h4[style*="opacity: 0."],
+button[style*="opacity: 0."],
+div[style*="opacity: 0."],
+div[style*="opacity:0."] {
+  opacity: 1 !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

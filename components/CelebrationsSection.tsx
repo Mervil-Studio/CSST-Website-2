@@ -138,8 +138,8 @@ export default function CelebrationsSection() {
                     alt={post.caption}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-300 flex items-end p-2">
-                    <p className="text-white text-[10px] leading-snug opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/75 transition-all duration-300 flex items-end p-2">
+                    <p className="text-white text-sm leading-snug opacity-0 group-hover:opacity-100 bg-[#0B1214] px-2 py-1 rounded">
                       {post.caption}
                     </p>
                   </div>

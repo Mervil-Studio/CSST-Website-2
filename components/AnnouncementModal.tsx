@@ -1,12 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { X } from "lucide-react";
 import announcements from "@/data/announcements.json";
 
-const AUTO_DISMISS_MS = 8000;
 const STORAGE_KEY = "csst-seen-announcements";
 
 type Announcement = {
@@ -124,12 +123,38 @@ export default function AnnouncementModal() {
   const active = mounted ? getActive().filter((a) => !seen.includes(a.id)) : [];
   const item   = active[0] ?? null;
   const show   = mounted && !!item && !closed;
+  const dialogRef = useRef<HTMLDivElement>(null);
 
-  // Auto-dismiss
   useEffect(() => {
     if (!show) return;
-    const t = setTimeout(() => setClosed(true), AUTO_DISMISS_MS);
-    return () => clearTimeout(t);
+    const root = dialogRef.current;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    root?.querySelector<HTMLElement>("[data-initial-focus]")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (!root) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        root.querySelector<HTMLButtonElement>("[data-close-announcement]")?.click();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = [...root.querySelectorAll<HTMLElement>("button, a[href]")];
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      previouslyFocused?.focus();
+    };
   }, [show]);
 
   const dismiss = () => {
@@ -181,6 +206,10 @@ export default function AnnouncementModal() {
               {/* ── Card ── */}
               <motion.div
                 key="card"
+                ref={dialogRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="announcement-title"
                 initial={{ opacity: 0, scale: 0.92, y: 16 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 8 }}
@@ -202,9 +231,11 @@ export default function AnnouncementModal() {
 
                 {/* Dismiss button */}
                 <button
+                  type="button"
+                  data-close-announcement
                   onClick={dismiss}
                   aria-label="Close announcement"
-                  className="absolute top-4 right-4 rounded-full w-7 h-7 flex items-center justify-center transition-opacity opacity-40 hover:opacity-80"
+                  className="absolute top-4 right-4 rounded-full w-11 h-11 flex items-center justify-center"
                   style={{ color: "var(--text-primary)" }}
                 >
                   <X className="w-4 h-4" />
@@ -224,6 +255,7 @@ export default function AnnouncementModal() {
                     Announcement
                   </p>
                   <p
+                    id="announcement-title"
                     className="font-display text-xl md:text-2xl font-black leading-snug mb-2"
                     style={{ color: "var(--text-primary)" }}
                   >
@@ -243,44 +275,33 @@ export default function AnnouncementModal() {
                       <Link
                         href={item.link}
                         onClick={dismiss}
-                        className="px-6 py-2.5 rounded-xl text-sm font-bold transition-opacity hover:opacity-85"
-                        style={{ background: "var(--accent)", color: "#fff" }}
+                        className="px-6 py-2.5 rounded-xl text-sm font-bold min-h-11"
+                        style={{ background: "var(--accent)", color: "var(--on-accent)" }}
                       >
                         {item.linkLabel ?? "Learn More"} →
                       </Link>
                       <button
+                        type="button"
+                        data-initial-focus
                         onClick={dismiss}
-                        className="px-4 py-2.5 rounded-xl text-sm font-medium border transition-opacity hover:opacity-70"
-                        style={{ borderColor: "var(--border-subtle)", color: "var(--text-muted)" }}
+                        className="px-4 py-2.5 rounded-xl text-sm font-medium border min-h-11"
+                        style={{ borderColor: "var(--border-strong)", color: "var(--text-primary)" }}
                       >
                         Got it
                       </button>
                     </div>
                   ) : (
                     <button
+                      type="button"
+                      data-initial-focus
+                      data-close-announcement
                       onClick={dismiss}
-                      className="px-7 py-2.5 rounded-xl text-sm font-bold transition-opacity hover:opacity-85"
-                      style={{ background: "var(--accent)", color: "#fff" }}
+                      className="px-7 py-2.5 rounded-xl text-sm font-bold min-h-11"
+                      style={{ background: "var(--accent)", color: "var(--on-accent)" }}
                     >
-                      Got it 🚀
+                      Got it
                     </button>
                   )}
-
-                  {/* Auto-dismiss countdown bar */}
-                  <div className="w-full flex items-center gap-2.5">
-                    <div className="flex-1 h-1 rounded-full overflow-hidden" style={{ background: "var(--bg-elevated)" }}>
-                      <motion.div
-                        className="h-full rounded-full"
-                        style={{ background: "var(--accent)", opacity: 0.45 }}
-                        initial={{ width: "100%" }}
-                        animate={{ width: "0%" }}
-                        transition={{ duration: AUTO_DISMISS_MS / 1000, ease: "linear" }}
-                      />
-                    </div>
-                    <span className="text-[10px] shrink-0" style={{ color: "var(--text-muted)", opacity: 0.5 }}>
-                      auto-closing
-                    </span>
-                  </div>
                 </motion.div>
               </motion.div>
 

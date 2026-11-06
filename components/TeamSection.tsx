@@ -173,7 +173,7 @@ function PersonModal({ person, onClose }: { person: Person; onClose: () => void 
             </div>
             <div className="pb-1">
               <h3 className="font-display text-lg font-bold leading-tight" style={{ color: "var(--text-primary)" }}>{person.name}</h3>
-              <p className="text-xs font-semibold mt-1" style={{ color: person.color }}>{person.title}</p>
+              <p className="text-xs font-semibold mt-1" style={{ color: "var(--accent)" }}>{person.title}</p>
               {person.org && (
                 <p className="text-[11px] mt-0.5" style={{ color: "var(--text-muted)", opacity: 0.6 }}>{person.org}</p>
               )}
@@ -199,7 +199,7 @@ function PersonModal({ person, onClose }: { person: Person; onClose: () => void 
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold border transition-all hover:opacity-90"
-                style={{ background: `${person.color}18`, borderColor: `${person.color}30`, color: person.color }}
+                style={{ background: "var(--bg-elevated)", borderColor: "var(--border-accent)", color: "var(--accent)" }}
               >
                 <ExternalLink className="w-3.5 h-3.5" />
                 View LinkedIn Profile
@@ -219,7 +219,7 @@ function SquarePhotoCard({ person, onClick }: { person: Person; onClick: () => v
       onClick={onClick}
       whileHover={{ y: -4 }}
       transition={{ type: "spring", stiffness: 400, damping: 22 }}
-      className="group relative rounded-xl overflow-hidden border text-left w-full cursor-pointer focus:outline-none transition-all duration-300"
+      className="group relative rounded-xl overflow-hidden border text-left w-full cursor-pointer transition-all duration-300"
       style={{ background: "var(--bg-primary)", borderColor: `${person.color}15` }}
       onMouseEnter={(e) => (e.currentTarget.style.borderColor = `${person.color}35`)}
       onMouseLeave={(e) => (e.currentTarget.style.borderColor = `${person.color}15`)}
@@ -237,19 +237,19 @@ function SquarePhotoCard({ person, onClick }: { person: Person; onClick: () => v
           style={{ background: `${person.color}12` }}>
           <div className="w-9 h-9 rounded-full border flex items-center justify-center"
             style={{ background: "var(--bg-primary)", borderColor: `${person.color}60`, opacity: 0.9 }}>
-            <ExternalLink className="w-4 h-4" style={{ color: person.color }} />
+            <ExternalLink className="w-4 h-4" style={{ color: "var(--text-primary)" }} />
           </div>
         </div>
         {person.linkedin && (
           <div className="absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center"
             style={{ background: "var(--bg-primary)", border: `1px solid ${person.color}40` }}>
-            <ExternalLink className="w-3 h-3" style={{ color: person.color }} />
+            <ExternalLink className="w-3 h-3" style={{ color: "var(--text-primary)" }} />
           </div>
         )}
       </div>
       <div className="px-3 py-3">
         <p className="text-xs font-semibold leading-tight" style={{ color: "var(--text-primary)" }}>{person.name}</p>
-        <p className="text-[10px] mt-0.5" style={{ color: `${person.color}80` }}>{person.title}</p>
+        <p className="text-[10px] mt-0.5" style={{ color: "var(--text-muted)" }}>{person.title}</p>
       </div>
     </motion.button>
   );
@@ -262,7 +262,7 @@ function PortraitCard({ person, onClick }: { person: Person; onClick: () => void
       onClick={onClick}
       whileHover={{ y: -3 }}
       transition={{ type: "spring", stiffness: 400, damping: 22 }}
-      className="group relative rounded-xl overflow-hidden border text-left w-full cursor-pointer focus:outline-none transition-all duration-300"
+      className="group relative rounded-xl overflow-hidden border text-left w-full cursor-pointer transition-all duration-300"
       style={{ background: "var(--bg-primary)", borderColor: `${person.color}15` }}
       onMouseEnter={(e) => (e.currentTarget.style.borderColor = `${person.color}30`)}
       onMouseLeave={(e) => (e.currentTarget.style.borderColor = `${person.color}15`)}
@@ -280,13 +280,13 @@ function PortraitCard({ person, onClick }: { person: Person; onClick: () => void
           style={{ background: `${person.color}10` }}>
           <div className="w-8 h-8 rounded-full border flex items-center justify-center"
             style={{ background: "var(--bg-primary)", borderColor: `${person.color}50`, opacity: 0.9 }}>
-            <ExternalLink className="w-3.5 h-3.5" style={{ color: person.color }} />
+            <ExternalLink className="w-3.5 h-3.5" style={{ color: "var(--text-primary)" }} />
           </div>
         </div>
         {person.linkedin && (
           <div className="absolute top-2 right-2 w-5 h-5 rounded-full flex items-center justify-center"
             style={{ background: "var(--bg-primary)", border: `1px solid ${person.color}40` }}>
-            <ExternalLink className="w-2.5 h-2.5" style={{ color: person.color }} />
+            <ExternalLink className="w-2.5 h-2.5" style={{ color: "var(--text-primary)" }} />
           </div>
         )}
       </div>

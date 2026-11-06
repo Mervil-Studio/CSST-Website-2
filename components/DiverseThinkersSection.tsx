@@ -89,7 +89,7 @@ export default function DiverseThinkersSection() {
               <span className="absolute top-3 right-4 font-display text-4xl font-black leading-none select-none" style={{ color: `${color}18` }}>&ldquo;</span>
               <p className="text-sm leading-relaxed mb-4" style={{ color: "var(--text-muted)" }}>&ldquo;{quote}&rdquo;</p>
               <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0" style={{ background: `${color}18`, color }}>{name[0]}</div>
+                <div className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0" style={{ background: "var(--bg-elevated)", color: "var(--text-primary)" }}>{name[0]}</div>
                 <div>
                   <p className="text-xs font-semibold" style={{ color: "var(--text-primary)" }}>{name}</p>
                   <p className="text-[10px]" style={{ color: "var(--text-muted)", opacity: 0.6 }}>{role}</p>

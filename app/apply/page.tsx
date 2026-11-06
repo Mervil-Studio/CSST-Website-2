@@ -14,9 +14,9 @@ const L = {
   nav: "rgba(244, 253, 255, 0.97)",
   textPrimary: "#0C2027",
   textMuted: "#1C5068",
-  textFaint: "#2A7A96",
-  accent: "#0891B2",
-  accentRgb: "8, 145, 178",
+  textFaint: "#1C5068",
+  accent: "#0D6E88",
+  accentRgb: "13, 110, 136",
   border: "rgba(8, 145, 178, 0.12)",
 };
 
@@ -43,16 +43,16 @@ export default function ApplyPage() {
           <Link
             href="/"
             className="flex items-center gap-2 text-xs transition-colors"
-            style={{ color: L.textFaint }}
+            style={{ color: L.textMuted }}
             onMouseEnter={(e) => (e.currentTarget.style.color = L.accent)}
-            onMouseLeave={(e) => (e.currentTarget.style.color = L.textFaint)}
+            onMouseLeave={(e) => (e.currentTarget.style.color = L.textMuted)}
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to site
           </Link>
         </div>
       </header>
 
-      <main className="pt-[72px] pb-24">
+      <main id="main" className="pt-[72px] pb-24">
         <div className="max-w-3xl mx-auto px-6">
           <div className="py-14 pb-8">
             <div
@@ -70,9 +70,15 @@ export default function ApplyPage() {
               <br />
               <span style={{ color: L.accent }}>100% Tuition Free.</span>
             </h1>
-            <p className="text-sm max-w-xl" style={{ color: L.textFaint }}>
+            <p className="text-sm max-w-xl" style={{ color: L.textMuted }}>
               Tell us about your student for the 2027–2028 school year. Submitting this form does not
               guarantee enrollment — it is the first step. The admissions team will contact you with next steps.
+            </p>
+            <p className="text-sm max-w-xl mt-4" style={{ color: L.textPrimary }}>
+              If the form is hard to use, apply by phone or email instead.{" "}
+              <a href="tel:7193284600" className="underline font-semibold" style={{ color: L.accent }}>719-328-4600</a>
+              {" · "}
+              <a href="mailto:DARIN.SMITH@d11.org" className="underline font-semibold" style={{ color: L.accent }}>DARIN.SMITH@d11.org</a>
             </p>
           </div>
 
@@ -96,7 +102,7 @@ export default function ApplyPage() {
             </iframe>
           </div>
 
-          <p className="text-[11px] text-center mt-6 leading-relaxed" style={{ color: L.textFaint }}>
+          <p className="text-sm text-center mt-6 leading-relaxed" style={{ color: L.textMuted }}>
             Your response is submitted directly to CSST Admissions.{" "}
             <a
               href={FORM_URL}

@@ -19,9 +19,10 @@ import boardData from "@/content/board.json";
 
 export default function Home() {
   return (
-    <main className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen">
       <Navigation />
       <ThemeSelectorSection />
+      <main id="main" className="flex flex-col">
       <HeroSection />
       <StatsBar />
       <EventsSection />
@@ -78,7 +79,8 @@ export default function Home() {
         board={boardData.members}
       />
       <FAQSection />
+      </main>
       <Footer />
-    </main>
+    </div>
   );
 }

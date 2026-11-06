@@ -159,8 +159,8 @@ function TrackCard({ track, index }: { track: typeof tracks[0]; index: number })
             <div
               className="w-12 h-12 rounded-xl flex items-center justify-center border transition-all duration-300"
               style={{
-                background: `${track.color}10`,
-                borderColor: `${track.color}22`,
+                background: "#0D0D18",
+                borderColor: `${track.color}55`,
                 boxShadow: active ? `0 0 16px ${track.color}22` : "none",
               }}
             >
@@ -168,20 +168,20 @@ function TrackCard({ track, index }: { track: typeof tracks[0]; index: number })
             </div>
             <span
               className="text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded-full border"
-              style={{ color: track.color, borderColor: `${track.color}28`, background: `${track.color}10` }}
+              style={{ color: "var(--accent)", borderColor: "var(--border-accent)", background: "var(--bg-elevated)" }}
             >
               {track.badge}
             </span>
           </div>
 
           <h3 className="font-display text-base font-bold mb-1 leading-tight" style={{ color: "var(--text-primary)" }}>{track.title}</h3>
-          <p className="text-xs font-medium mb-4" style={{ color: track.color }}>{track.subtitle}</p>
+          <p className="text-xs font-medium mb-4" style={{ color: "var(--accent)" }}>{track.subtitle}</p>
           <p className="text-sm leading-relaxed mb-5" style={{ color: "var(--text-muted)", opacity: 0.8 }}>{track.description}</p>
 
           <div className="space-y-2">
             {track.modules.map(({ icon: MIcon, text }) => (
               <div key={text} className="flex items-center gap-2.5">
-                <div className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0" style={{ background: `${track.color}10` }}>
+                <div className="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0" style={{ background: "#0D0D18" }}>
                   <MIcon className="w-3 h-3" style={{ color: track.color }} />
                 </div>
                 <span className="text-xs font-medium" style={{ color: "var(--text-muted)", opacity: 0.7 }}>{text}</span>
@@ -230,7 +230,7 @@ function DualEnrollCard({ partner, index }: { partner: typeof dualEnrollPartners
             <div className="flex items-center gap-2 mb-1">
               <span
                 className="text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded"
-                style={{ background: `${partner.color}18`, color: partner.color }}
+                style={{ background: "var(--bg-elevated)", color: "var(--accent)" }}
               >
                 {partner.type}
               </span>
@@ -244,9 +244,9 @@ function DualEnrollCard({ partner, index }: { partner: typeof dualEnrollPartners
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all duration-200 group/link flex-shrink-0"
             style={{
-              borderColor: `${partner.color}30`,
-              color: partner.color,
-              background: `${partner.color}08`,
+              borderColor: "var(--border-accent)",
+              color: "var(--accent)",
+              background: "var(--bg-elevated)",
             }}
           >
             Explore Courses
@@ -258,7 +258,7 @@ function DualEnrollCard({ partner, index }: { partner: typeof dualEnrollPartners
         <div className="grid grid-cols-3 gap-3 mb-6 p-4 rounded-xl border" style={{ borderColor: `${partner.color}15`, background: `${partner.color}05` }}>
           {partner.stats.map(({ value, label }) => (
             <div key={label} className="text-center">
-              <div className="font-display text-xl font-black" style={{ color: partner.color }}>{value}</div>
+              <div className="font-display text-xl font-black" style={{ color: "var(--text-primary)" }}>{value}</div>
               <div className="text-[10px] mt-0.5 leading-tight" style={{ color: "var(--text-muted)", opacity: 0.55 }}>{label}</div>
             </div>
           ))}
@@ -271,7 +271,7 @@ function DualEnrollCard({ partner, index }: { partner: typeof dualEnrollPartners
         <ul className="space-y-2">
           {partner.highlights.map((h) => (
             <li key={h} className="flex items-start gap-2.5 text-sm" style={{ color: "var(--text-muted)", opacity: 0.85 }}>
-              <Star className="w-3 h-3 flex-shrink-0 mt-0.5" style={{ color: partner.color }} />
+              <Star className="w-3 h-3 flex-shrink-0 mt-0.5" style={{ color: "var(--accent)" }} />
               {h}
             </li>
           ))}
@@ -392,7 +392,7 @@ export default function ProgramTracks() {
             style={{ background: "var(--bg-card)", borderColor: "var(--border-subtle)" }}
           >
             <div className="flex items-start gap-3">
-              <BookOpen className="w-4 h-4 text-[#00D4FF]/60 mt-0.5 flex-shrink-0" />
+              <BookOpen className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: "var(--accent)" }} />
               <div>
                 <p className="text-sm font-semibold mb-0.5" style={{ color: "var(--text-primary)" }}>How to Get Started with Dual Enrollment</p>
                 <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)", opacity: 0.85 }}>
@@ -406,7 +406,8 @@ export default function ProgramTracks() {
                 href="https://www.uccs.edu/admissions-aid/concurrent"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#FFD700]/25 text-[#FFD700] text-xs font-semibold hover:bg-[#FFD700]/10 transition-all"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-semibold min-h-11"
+                style={{ borderColor: "var(--border-accent)", color: "var(--text-primary)" }}
               >
                 UCCS Info
                 <ExternalLink className="w-3 h-3" />
@@ -415,7 +416,8 @@ export default function ProgramTracks() {
                 href="https://www.pikespeak.edu/academics/high-school-programs/concurrent-enrollment.php"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#60A5FA]/25 text-[#60A5FA] text-xs font-semibold hover:bg-[#60A5FA]/10 transition-all"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-semibold min-h-11"
+                style={{ borderColor: "var(--border-accent)", color: "var(--text-primary)" }}
               >
                 PPSC Info
                 <ExternalLink className="w-3 h-3" />

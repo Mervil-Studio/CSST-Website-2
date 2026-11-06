@@ -273,7 +273,7 @@ function PartnerCard({ p, index, inView }: { p: typeof partners[0]; index: numbe
           )}
           <span
             className="text-[9px] font-bold tracking-[0.18em] uppercase px-2 py-1 rounded-full border mt-0.5"
-            style={{ color: `${p.color}90`, borderColor: `${p.color}25`, background: `${p.color}08` }}
+            style={{ color: "var(--text-muted)", borderColor: "var(--border-accent)", background: "var(--bg-elevated)" }}
           >
             {p.category}
           </span>
@@ -294,12 +294,13 @@ function PartnerCard({ p, index, inView }: { p: typeof partners[0]; index: numbe
           style={{ borderColor: `${p.color}15` }}
         >
           <div>
-            <span className="text-sm font-bold" style={{ color: p.color }}>{p.stat}</span>
+            <span className="text-sm font-bold" style={{ color: "var(--text-primary)" }}>{p.stat}</span>
             <span className="text-[10px] block leading-tight" style={{ color: "var(--text-muted)", opacity: 0.5 }}>{p.statLabel}</span>
           </div>
           <ExternalLink
-            className="w-3.5 h-3.5 transition-all duration-300"
-            style={{ color: hovered ? p.color : "#C0C0D0", opacity: hovered ? 0.8 : 0.2 }}
+            className="w-3.5 h-3.5"
+            style={{ color: "var(--text-muted)" }}
+            aria-hidden
           />
         </div>
       </div>
@@ -335,13 +336,13 @@ function FeaturedCard({ partner, index }: { partner: typeof featured[0]; index: 
           </div>
           <a href={partner.href} target="_blank" rel="noopener noreferrer"
             className="flex items-center gap-1 text-xs font-semibold transition-all group/link"
-            style={{ color: `${partner.color}80` }}>
+            style={{ color: "var(--accent)" }}>
             Visit <ExternalLink className="w-3 h-3 group-hover/link:translate-x-0.5 transition-transform" />
           </a>
         </div>
 
         <h3 className="font-display text-base font-bold mb-1 leading-tight" style={{ color: "var(--text-primary)" }}>{partner.name}</h3>
-        <p className="text-xs font-medium tracking-wide mb-4" style={{ color: partner.color }}>{partner.tagline}</p>
+        <p className="text-xs font-medium tracking-wide mb-4" style={{ color: "var(--accent)" }}>{partner.tagline}</p>
         <p className="text-sm leading-relaxed mb-5 flex-1" style={{ color: "var(--text-muted)", opacity: 0.8 }}>{partner.description}</p>
 
         <ul className="space-y-2">

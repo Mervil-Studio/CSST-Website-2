@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Orbitron, Space_Grotesk, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "./theme-context";
+import { A11yProvider } from "./a11y-context";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import AnnouncementModal from "@/components/AnnouncementModal";
 import "./globals.css";
@@ -78,7 +79,7 @@ export default function RootLayout({
         {/* Inline script prevents flash of unstyled theme on load */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('csst-theme');document.documentElement.setAttribute('data-theme',(t&&['aerospace','cyber','entrepreneurship','leadership'].includes(t))?t:'leadership');}catch(e){document.documentElement.setAttribute('data-theme','leadership');}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('csst-theme');document.documentElement.setAttribute('data-theme',(t&&['aerospace','cyber','entrepreneurship','leadership'].includes(t))?t:'leadership');}catch(e){document.documentElement.setAttribute('data-theme','leadership');}try{if(localStorage.getItem('csst-a11y')==='on')document.documentElement.setAttribute('data-a11y','true');}catch(e){}})();`,
           }}
         />
       </head>
@@ -87,9 +88,14 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <ThemeProvider>
-          <AnnouncementModal />
-          <AnnouncementBar />
-          {children}
+          <A11yProvider>
+            <a href="#main" className="skip-link">
+              Skip to main content
+            </a>
+            <AnnouncementModal />
+            <AnnouncementBar />
+            {children}
+          </A11yProvider>
         </ThemeProvider>
       </body>
     </html>

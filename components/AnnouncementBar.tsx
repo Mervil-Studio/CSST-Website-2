@@ -66,17 +66,17 @@ export default function AnnouncementBar() {
         top: 0,
         height: BAR_H,
         background: "var(--accent)",
-        color: "#fff",
+        color: "var(--on-accent)",
       }}
     >
-      <Megaphone className="w-4 h-4 shrink-0 opacity-80" />
+      <Megaphone className="w-4 h-4 shrink-0" aria-hidden />
 
       <p className="text-center leading-snug">
         {item.text}
         {item.link && (
           <Link
             href={item.link}
-            className="ml-2 underline underline-offset-2 font-bold hover:no-underline opacity-90 hover:opacity-100 transition-opacity"
+            className="ml-2 underline underline-offset-2 font-bold"
           >
             {item.linkLabel ?? "Learn more"} →
           </Link>
@@ -87,7 +87,7 @@ export default function AnnouncementBar() {
         type="button"
         aria-label="Dismiss announcement"
         onClick={() => dismiss(item.id)}
-        className="ml-2 shrink-0 rounded-full p-0.5 opacity-70 hover:opacity-100 transition-opacity"
+        className="ml-2 shrink-0 rounded-full w-11 h-11 flex items-center justify-center"
       >
         <X className="w-4 h-4" />
       </button>

@@ -35,7 +35,9 @@ function ParticleCanvas() {
     const getAccentRgb = () =>
       getComputedStyle(document.documentElement).getPropertyValue("--accent-rgb").trim() || "0, 212, 255";
 
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const draw = () => {
+      if (document.documentElement.dataset.a11y === "true" || reduced) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const accentRgb = getAccentRgb();
       particles.forEach((p) => {
@@ -76,11 +78,17 @@ const heroPhotos = [
 
 function PhotoFrame() {
   const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    const t = setInterval(() => setCurrent((c) => (c + 1) % heroPhotos.length), 5000);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (paused || reduced) return;
+    const t = setInterval(() => {
+      if (document.documentElement.dataset.a11y === "true") return;
+      setCurrent((c) => (c + 1) % heroPhotos.length);
+    }, 5000);
     return () => clearInterval(t);
-  }, []);
+  }, [paused]);
 
   return (
     <div className="relative w-full h-full">
@@ -107,16 +115,35 @@ function PhotoFrame() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Photo counter dots */}
-        <div className="absolute bottom-4 right-4 flex gap-1.5 z-10">
-          {heroPhotos.map((_, i) => (
-            <button key={i} onClick={() => setCurrent(i)}
-              className="transition-all duration-300 rounded-full"
-              style={{
-                width: i === current ? 16 : 6, height: 6,
-                background: i === current ? "var(--accent)" : `rgba(var(--accent-rgb), 0.3)`,
-              }}
-            />
+        <div className="absolute bottom-3 right-3 z-10 flex items-center gap-1 rounded-xl p-1" style={{ background: "var(--bg-card)" }} role="group" aria-label="Campus photos">
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            aria-pressed={paused}
+            aria-label={paused ? "Play campus photos" : "Pause campus photos"}
+            className="min-h-11 min-w-11 rounded-lg text-xs font-bold"
+            style={{ color: "var(--text-primary)" }}
+          >
+            {paused ? "Play" : "Pause"}
+          </button>
+          {heroPhotos.map((photo, i) => (
+            <button
+              key={photo.src}
+              type="button"
+              onClick={() => setCurrent(i)}
+              aria-label={`Show photo ${i + 1} of ${heroPhotos.length}: ${photo.alt}`}
+              aria-current={i === current ? "true" : undefined}
+              className="min-h-11 min-w-11 rounded-lg flex items-center justify-center"
+            >
+              <span
+                className="block rounded-full"
+                style={{
+                  width: i === current ? 16 : 10,
+                  height: 10,
+                  background: i === current ? "var(--accent)" : "var(--text-muted)",
+                }}
+              />
+            </button>
           ))}
         </div>
 
@@ -160,9 +187,9 @@ export default function HeroSection() {
               className="flex flex-wrap items-center gap-2 mb-8">
               <div
                 className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-semibold tracking-wide"
-                style={{ borderColor: "rgba(52,211,153,0.30)", background: "rgba(52,211,153,0.08)", color: "#34D399" }}
+                style={{ borderColor: "var(--border-strong)", background: "var(--bg-card)", color: "var(--accent)" }}
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#34D399] animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: "var(--accent)" }} />
                 Now Enrolling — 2027–2028
               </div>
               {trustBadges.map(({ icon: Icon, label }) => (
@@ -186,7 +213,7 @@ export default function HeroSection() {
 
             {/* Sub-headline */}
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-lg text-text-muted/80 leading-relaxed mb-4 max-w-xl">
+              className="text-lg text-text-muted leading-relaxed mb-4 max-w-xl">
               Colorado Springs School of Technology is a{" "}
               <span className="text-text-primary font-semibold">free, public high school</span> for grades 9–12.
               Space. Cybersecurity. Entrepreneurship. Ethics. Hands-on learning backed by industry,
@@ -194,7 +221,7 @@ export default function HeroSection() {
             </motion.p>
 
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.45 }}
-              className="text-xs text-text-muted/40 mb-8 tracking-wide">
+              className="text-xs text-text-muted mb-8 tracking-wide">
               3650 N. Nevada Ave · Co-located with the National Cybersecurity Center · D11
             </motion.p>
 
@@ -211,6 +238,16 @@ export default function HeroSection() {
               >
                 Apply — It&apos;s Free
                 <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+              <Link href="/tour"
+                className="group flex items-center gap-2 px-7 py-3.5 rounded-xl border text-sm font-bold transition-all duration-200"
+                style={{
+                  borderColor: "var(--border-strong)",
+                  color: "var(--text-primary)",
+                  background: "var(--bg-card)",
+                }}
+              >
+                Schedule a Tour
               </Link>
               <a href="#programs"
                 className="group flex items-center gap-2 px-7 py-3.5 rounded-xl border text-sm font-semibold transition-all duration-200"
@@ -256,7 +293,7 @@ export default function HeroSection() {
               className="absolute -right-4 top-12 z-20 px-4 py-3 rounded-xl border backdrop-blur-md shadow-xl"
               style={{ background: "var(--bg-card)", borderColor: "rgba(52,211,153,0.25)" }}
             >
-              <div className="text-xl font-display font-black text-[#34D399]">400+</div>
+              <div className="text-xl font-display font-black" style={{ color: "var(--accent)" }}>400+</div>
               <div className="text-[10px] font-medium" style={{ color: "var(--text-muted)" }}>Students at Full Build-Out</div>
             </motion.div>
           </motion.div>

@@ -18,6 +18,7 @@ const footerLinks: Record<string, { label: string; href: string; external?: bool
     { label: "UCCS Dual Enrollment", href: "https://www.uccs.edu/admissions-aid/concurrent", external: true },
   ],
   "Get Started": [
+    { label: "Schedule a Tour", href: "/tour" },
     { label: "Apply — It's Free", href: "/apply" },
     { label: "Information Nights", href: "#faq" },
     { label: "FAQ", href: "#faq" },
@@ -158,15 +159,15 @@ export default function Footer() {
       {/* Bottom bar */}
       <div style={{ borderTop: "1px solid var(--border-subtle)" }}>
         <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs tracking-wide" style={{ color: `rgba(var(--accent-rgb), 0.25)` }}>
+          <p className="text-xs tracking-wide" style={{ color: "var(--text-muted)" }}>
             © {new Date().getFullYear()} Colorado Springs School of Technology · D11 · All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            {["Privacy Policy", "Terms", "Accessibility"].map((item) => (
-              <span key={item} className="text-xs" style={{ color: `rgba(var(--accent-rgb), 0.25)` }}>
-                {item}
-              </span>
-            ))}
+            <span className="text-xs" style={{ color: "var(--text-muted)" }}>Privacy Policy</span>
+            <span className="text-xs" style={{ color: "var(--text-muted)" }}>Terms</span>
+            <Link href="/accessibility" className="text-xs font-semibold underline underline-offset-2" style={{ color: "var(--text-primary)" }}>
+              Accessibility
+            </Link>
           </div>
         </div>
       </div>
