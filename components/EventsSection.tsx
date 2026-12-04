@@ -43,6 +43,7 @@ export default function EventsSection() {
 
   return (
     <section
+      id="events"
       ref={ref}
       className="w-full py-16 px-6"
       style={{ background: "var(--bg-secondary)" }}

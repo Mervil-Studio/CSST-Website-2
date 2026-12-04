@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Orbitron, Space_Grotesk, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "./theme-context";
 import { A11yProvider } from "./a11y-context";
-import AnnouncementBar from "@/components/AnnouncementBar";
-import AnnouncementModal from "@/components/AnnouncementModal";
 import "./globals.css";
 
 const orbitron = Orbitron({
@@ -92,8 +90,6 @@ export default function RootLayout({
             <a href="#main" className="skip-link">
               Skip to main content
             </a>
-            <AnnouncementModal />
-            <AnnouncementBar />
             {children}
           </A11yProvider>
         </ThemeProvider>

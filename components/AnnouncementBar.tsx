@@ -1,13 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { X, Megaphone } from "lucide-react";
+import { Megaphone } from "lucide-react";
 import announcements from "@/data/announcements.json";
-
-const BAR_H = 44;
-// Shared storage key with AnnouncementModal — bar shows only after modal is seen
-const STORAGE_KEY = "csst-seen-announcements";
 
 type Announcement = {
   id: string;
@@ -25,46 +21,45 @@ function getActive(): Announcement[] {
 }
 
 export default function AnnouncementBar() {
-  const [seen, setSeen]       = useState<string[]>([]);
-  const [dismissed, setDismissed] = useState<string[]>([]);
+  const barRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    try {
-      // "seen" = acknowledged via modal; "dismissed" = X'd out of the bar too
-      const seenStored      = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      const dismissedStored = JSON.parse(localStorage.getItem("csst-dismissed-bar") || "[]");
-      setSeen(seenStored);
-      setDismissed(dismissedStored);
-    } catch { /* ignore */ }
   }, []);
 
-  // Bar shows only for announcements the user has already seen in the modal
-  const isVisible = mounted &&
-    getActive().some((a) => seen.includes(a.id) && !dismissed.includes(a.id));
+  const item = getActive()[0];
+  const isVisible = mounted && !!item;
 
   useEffect(() => {
-    document.documentElement.style.setProperty("--announce-h", isVisible ? `${BAR_H}px` : "0px");
+    const el = barRef.current;
+    if (!isVisible || !el) {
+      document.documentElement.style.setProperty("--announce-h", "0px");
+      return;
+    }
+    const measure = () => {
+      document.documentElement.style.setProperty("--announce-h", `${el.offsetHeight}px`);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.setProperty("--announce-h", "0px");
+    };
   }, [isVisible]);
 
-  const dismiss = (id: string) => {
-    const next = [...dismissed, id];
-    setDismissed(next);
-    try { localStorage.setItem("csst-dismissed-bar", JSON.stringify(next)); } catch { /* ignore */ }
-  };
-
-  if (!mounted || !isVisible) return null;
-
-  const item = getActive().find((a) => seen.includes(a.id) && !dismissed.includes(a.id));
-  if (!item) return null;
+  if (!isVisible || !item) return null;
 
   return (
     <div
-      className="fixed left-0 right-0 z-[60] flex items-center justify-center gap-3 px-4 text-sm font-medium"
+      ref={barRef}
+      role="region"
+      aria-label="Upcoming event"
+      className="fixed left-0 right-0 z-[60] flex items-center justify-center gap-3 px-4 py-2.5 text-sm font-medium"
       style={{
         top: 0,
-        height: BAR_H,
+        minHeight: 44,
         background: "var(--accent)",
         color: "var(--on-accent)",
       }}
@@ -82,15 +77,6 @@ export default function AnnouncementBar() {
           </Link>
         )}
       </p>
-
-      <button
-        type="button"
-        aria-label="Dismiss announcement"
-        onClick={() => dismiss(item.id)}
-        className="ml-2 shrink-0 rounded-full w-11 h-11 flex items-center justify-center"
-      >
-        <X className="w-4 h-4" />
-      </button>
     </div>
   );
 }

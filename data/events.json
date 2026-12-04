@@ -20,5 +20,17 @@
     "location": "3650 North Nevada Ave",
     "locationNote": "Enter on the west side at the CSST entrance",
     "description": "Midday potluck."
+  },
+  {
+    "id": "3",
+    "type": "Information Night",
+    "title": "CSST Information Night",
+    "date": "2026-12-10",
+    "time": "6:00–7:00 PM",
+    "location": "3650 North Nevada Ave",
+    "locationNote": "Here at CSST — enter on the west side at the CSST entrance",
+    "description": "Join us at CSST from 6:00 to 7:00 PM. Meet the team, see the school, and learn what CSST offers.",
+    "link": "/apply",
+    "linkLabel": "RSVP / Apply Now"
   }
 ]

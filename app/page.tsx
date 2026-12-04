@@ -1,3 +1,5 @@
+import AnnouncementBar from "@/components/AnnouncementBar";
+import AnnouncementModal from "@/components/AnnouncementModal";
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import ThemeSelectorSection from "@/components/ThemeSelectorSection";
@@ -20,6 +22,8 @@ import boardData from "@/content/board.json";
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
+      <AnnouncementBar />
+      <AnnouncementModal />
       <Navigation />
       <ThemeSelectorSection />
       <main id="main" className="flex flex-col">
