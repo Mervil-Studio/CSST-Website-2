@@ -20,7 +20,7 @@ const footerLinks: Record<string, { label: string; href: string; external?: bool
   "Get Started": [
     { label: "Schedule a Tour", href: "/tour" },
     { label: "Apply — It's Free", href: "/apply" },
-    { label: "Information Nights", href: "#faq" },
+    { label: "Information Nights", href: "/#events" },
     { label: "FAQ", href: "#faq" },
     { label: "Meet the Team", href: "#team" },
   ],

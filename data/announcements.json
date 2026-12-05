@@ -1,14 +1,11 @@
 [
   {
-    "id": "2",
-    "text": "School Starts August 12th! We're looking forward to the new year together!",
-    "expires": "2026-08-13"
-  },
-  {
-    "id": "info-night-2026-12-10",
-    "text": "Information Night at CSST — Thursday, December 10, 6:00–7:00 PM.",
+    "id": "info-nights-2026",
+    "text": "Upcoming Info Nights — Dec 10, Jan 12, Jan 21, and Feb 18, 6:00–7:00 PM.",
+    "headline": "Join us at CSST",
+    "detail": "Questions? We'd love to hear from you.",
     "link": "/#events",
-    "linkLabel": "See details",
-    "expires": "2026-12-11"
+    "linkLabel": "See the schedule",
+    "expires": "2027-02-19"
   }
 ]

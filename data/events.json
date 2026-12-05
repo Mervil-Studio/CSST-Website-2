@@ -1,36 +1,42 @@
 [
   {
-    "id": "1",
-    "type": "Open House",
-    "title": "CSST Information Night",
-    "date": "2026-09-10",
-    "time": "6:00 PM",
-    "location": "3650 North Nevada Ave",
-    "locationNote": "Enter on the west side at the CSST entrance",
-    "description": "Meet our staff, tour the new facility, and learn everything about CSST for the 2026–2027 school year.",
-    "link": "/apply",
-    "linkLabel": "RSVP / Apply Now"
-  },
-  {
-    "id": "2",
-    "type": "Sprint Showcase",
-    "title": "Sprint Showcase",
-    "date": "2026-10-05",
-    "time": "12:00–12:40 PM",
-    "location": "3650 North Nevada Ave",
-    "locationNote": "Enter on the west side at the CSST entrance",
-    "description": "Midday potluck."
-  },
-  {
-    "id": "3",
-    "type": "Information Night",
-    "title": "CSST Information Night",
+    "id": "info-night-2026-12-10",
+    "type": "Info Night",
+    "title": "Information Night at CSST",
     "date": "2026-12-10",
     "time": "6:00–7:00 PM",
-    "location": "3650 North Nevada Ave",
-    "locationNote": "Here at CSST — enter on the west side at the CSST entrance",
-    "description": "Join us at CSST from 6:00 to 7:00 PM. Meet the team, see the school, and learn what CSST offers.",
-    "link": "/apply",
-    "linkLabel": "RSVP / Apply Now"
+    "location": "3650 N. Nevada Ave, Colorado Springs",
+    "locationNote": "Enter on the west side at the CSST entrance",
+    "description": "Join us at CSST to learn more."
+  },
+  {
+    "id": "info-night-2027-01-12",
+    "type": "Info Night",
+    "title": "Information Night at CSST",
+    "date": "2027-01-12",
+    "time": "6:00–7:00 PM",
+    "location": "3650 N. Nevada Ave, Colorado Springs",
+    "locationNote": "Enter on the west side at the CSST entrance",
+    "description": "Join us at CSST to learn more."
+  },
+  {
+    "id": "info-night-2027-01-21",
+    "type": "Info Night",
+    "title": "Information Night at CSST",
+    "date": "2027-01-21",
+    "time": "6:00–7:00 PM",
+    "location": "3650 N. Nevada Ave, Colorado Springs",
+    "locationNote": "Enter on the west side at the CSST entrance",
+    "description": "Join us at CSST to learn more."
+  },
+  {
+    "id": "info-night-2027-02-18",
+    "type": "Info Night",
+    "title": "Information Night at CSST",
+    "date": "2027-02-18",
+    "time": "6:00–7:00 PM",
+    "location": "3650 N. Nevada Ave, Colorado Springs",
+    "locationNote": "Enter on the west side at the CSST entrance",
+    "description": "Join us at CSST to learn more."
   }
 ]

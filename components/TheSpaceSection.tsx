@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Users, Monitor, Coffee, BookOpen, Lightbulb, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 const spaceFeatures = [
   {
@@ -233,7 +234,11 @@ export default function TheSpaceSection() {
             </h3>
             <p className="text-sm leading-relaxed max-w-lg" style={{ color: "var(--text-muted)", opacity: 0.7 }}>
               Co-located at the UCCS Cybersecurity Center. Enter on the west side of the
-              building at the CSST entrance. Upcoming Information Nights start at 6:00 PM.
+              building at the CSST entrance. Upcoming Information Nights run 6:00–7:00 PM.{" "}
+              <Link href="/#events" className="underline underline-offset-2" style={{ color: "var(--accent)" }}>
+                See the schedule
+              </Link>
+              .
             </p>
           </div>
           <a

@@ -62,16 +62,25 @@ export default function EventsSection() {
             style={{ color: "var(--accent)" }}
           >
             <span className="w-8 h-px" style={{ background: "var(--accent)" }} />
-            You're Invited
+            Upcoming Info Nights
           </div>
           <h2
             className="font-display text-3xl md:text-4xl lg:text-5xl font-black leading-tight tracking-tight"
             style={{ color: "var(--text-primary)" }}
           >
-            Coming Up
+            Join Us at CSST
           </h2>
           <p className="mt-3 text-base max-w-xl" style={{ color: "var(--text-muted)" }}>
-            Join us at the school.
+            Questions? We&apos;d love to hear from you. Each night runs 6:00–7:00 PM at 3650 N. Nevada Ave, Colorado Springs.
+          </p>
+          <p className="mt-3 text-sm" style={{ color: "var(--text-muted)" }}>
+            <a href="mailto:Darin.Smith@d11.org" className="underline underline-offset-2" style={{ color: "var(--accent)" }}>
+              Darin.Smith@d11.org
+            </a>
+            <span aria-hidden> · </span>
+            <a href="mailto:Matthew.Stewart@d11.org" className="underline underline-offset-2" style={{ color: "var(--accent)" }}>
+              Matthew.Stewart@d11.org
+            </a>
           </p>
         </motion.div>
 
