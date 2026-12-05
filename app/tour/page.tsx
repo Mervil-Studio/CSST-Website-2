@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft } from "lucide-react";
-import TourForm from "./TourForm";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { tourContact } from "@/lib/contacts";
+
+const TOUR_FORM_URL =
+  "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=FjejtSMeM0u6mmGKVudqGNHsfezh9fJJnO0rXbeSke9UOVBKRE5NT0xVMTdCVzhGR1dIS1ZWNkQzSC4u";
 
 export const metadata: Metadata = {
   title: "Schedule a tour — Colorado Springs School of Technology",
-  description:
-    "Request a tour of Colorado Springs School of Technology. Your request is emailed to Ashley Wensch.",
+  description: "Request a tour of Colorado Springs School of Technology.",
 };
 
 export default function TourPage() {
@@ -43,7 +44,19 @@ export default function TourPage() {
             This form is for families not yet enrolled. Families with students already at CSST will have a separate chance to visit.
           </p>
 
-          <TourForm />
+          <a
+            href={TOUR_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl text-sm font-bold tracking-wide"
+            style={{ background: "var(--accent)", color: "var(--bg-primary)" }}
+          >
+            Open the tour form
+            <ExternalLink className="w-4 h-4" aria-hidden />
+          </a>
+          <p className="text-sm leading-relaxed mt-4 mb-2" style={{ color: "var(--text-muted)" }}>
+            The form opens in a new tab. If it asks you to sign in, use a Microsoft or school account, or call the office and we will take the request.
+          </p>
 
           <address className="not-italic mt-10 text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
             <p className="font-bold" style={{ color: "var(--text-primary)" }}>{tourContact.name}</p>
