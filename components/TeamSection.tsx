@@ -394,14 +394,15 @@ function BoardRecord() {
             })}
           </div>
           <p className="mt-5 text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
-            {boardMeetingsData.publicNote}{" "}
+            {boardMeetingsData.publicNote} Email{" "}
             <a
-              href={`mailto:${boardMeetingsData.contactEmail}?subject=CSST Board Meeting`}
+              href={`mailto:${boardMeetingsData.contactEmail}?subject=CSST Board Meeting link`}
               className="font-medium hover:underline"
               style={{ color: "var(--accent)" }}
             >
-              Email Darin Smith
+              {boardMeetingsData.contactEmail}
             </a>
+            {" "}for the link.
           </p>
         </div>
 
