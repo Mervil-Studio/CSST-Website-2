@@ -2,10 +2,11 @@
 
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { ExternalLink, Mail, X } from "lucide-react";
+import { CalendarDays, Clock, ExternalLink, FileText, Mail, X } from "lucide-react";
 import Image from "next/image";
 import leadershipData from "@/content/leadership.json";
 import facultyData from "@/content/faculty.json";
+import boardMeetingsData from "@/content/board-meetings.json";
 
 const BASE = "/people";
 
@@ -300,6 +301,161 @@ function PortraitCard({ person, onClick }: { person: Person; onClick: () => void
   );
 }
 
+// ─── BOARD MEETINGS + MINUTES ─────────────────────────────────────────────────
+
+interface BoardMeeting {
+  id: string;
+  date: string;
+  time: string;
+  title: string;
+}
+
+interface BoardMinutes {
+  id: string;
+  date: string;
+  title: string;
+  href: string;
+}
+
+function meetingParts(iso: string) {
+  const d = new Date(iso + "T12:00:00");
+  return {
+    weekday: d.toLocaleDateString("en-US", { weekday: "long" }),
+    month: d.toLocaleDateString("en-US", { month: "short" }).toUpperCase(),
+    monthLong: d.toLocaleDateString("en-US", { month: "long" }),
+    day: d.getDate(),
+    year: d.getFullYear(),
+    past: new Date(iso + "T23:59:59") < new Date(),
+  };
+}
+
+function BoardRecord() {
+  const meetings = [...(boardMeetingsData.meetings as BoardMeeting[])].sort((a, b) =>
+    a.date.localeCompare(b.date)
+  );
+  const minutes = [...(boardMeetingsData.minutes as BoardMinutes[])].sort((a, b) =>
+    b.date.localeCompare(a.date)
+  );
+  const nextId = meetings.find((m) => !meetingParts(m.date).past)?.id;
+
+  return (
+    <div
+      className="mb-10 rounded-2xl overflow-hidden"
+      style={{
+        background: "var(--bg-card)",
+        border: "1px solid var(--border-accent)",
+        boxShadow: "0 4px 24px rgba(var(--accent-rgb), 0.06)",
+      }}
+    >
+      <div className="h-1 w-full" style={{ background: "var(--accent)" }} />
+      <div className="grid md:grid-cols-2">
+        <div className="p-6 md:p-7">
+          <p className="text-[10px] font-bold tracking-[0.22em] uppercase mb-4" style={{ color: "var(--accent)" }}>
+            Meetings
+          </p>
+          <div className="flex flex-col gap-4">
+            {meetings.map((meeting) => {
+              const when = meetingParts(meeting.date);
+              const isNext = meeting.id === nextId;
+              return (
+                <div key={meeting.id} className="flex gap-4">
+                  <div
+                    className="shrink-0 w-14 h-14 rounded-xl flex flex-col items-center justify-center text-center"
+                    style={{
+                      background: "rgba(var(--accent-rgb), 0.10)",
+                      border: "1px solid rgba(var(--accent-rgb), 0.18)",
+                    }}
+                  >
+                    <span className="text-[9px] font-bold tracking-widest" style={{ color: "var(--accent)" }}>
+                      {when.month}
+                    </span>
+                    <span className="font-display text-xl font-black leading-none" style={{ color: "var(--text-primary)" }}>
+                      {when.day}
+                    </span>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-bold tracking-[0.18em] uppercase mb-1" style={{ color: "var(--accent)", opacity: 0.75 }}>
+                      {isNext ? "Next" : when.past ? "Held" : "Scheduled"}
+                    </p>
+                    <p className="font-display text-base font-bold leading-tight" style={{ color: "var(--text-primary)" }}>
+                      {meeting.title}
+                    </p>
+                    <p className="mt-1.5 flex items-center gap-1.5 text-sm" style={{ color: "var(--text-muted)" }}>
+                      <CalendarDays className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--accent)" }} />
+                      {when.weekday}, {when.monthLong} {when.day}, {when.year}
+                    </p>
+                    <p className="mt-1 flex items-center gap-1.5 text-sm" style={{ color: "var(--text-muted)" }}>
+                      <Clock className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--accent)" }} />
+                      {meeting.time}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <p className="mt-5 text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
+            {boardMeetingsData.publicNote}{" "}
+            <a
+              href={`mailto:${boardMeetingsData.contactEmail}?subject=CSST Board Meeting`}
+              className="font-medium hover:underline"
+              style={{ color: "var(--accent)" }}
+            >
+              Email Darin Smith
+            </a>
+          </p>
+        </div>
+
+        <div
+          className="p-6 md:p-7 border-t md:border-t-0 md:border-l"
+          style={{ borderColor: "var(--border-subtle)" }}
+        >
+          <p className="text-[10px] font-bold tracking-[0.22em] uppercase mb-4" style={{ color: "var(--accent)" }}>
+            Minutes
+          </p>
+          {minutes.length === 0 ? (
+            <div
+              className="rounded-xl border border-dashed px-4 py-5 flex items-start gap-3"
+              style={{ borderColor: "var(--border-accent)" }}
+            >
+              <FileText className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "var(--accent)" }} />
+              <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                Minutes from each meeting will be posted here.
+              </p>
+            </div>
+          ) : (
+            <ul className="flex flex-col gap-2">
+              {minutes.map((item) => {
+                const when = meetingParts(item.date);
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={item.href}
+                      className="flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm"
+                      style={{
+                        background: "rgba(var(--accent-rgb), 0.06)",
+                        border: "1px solid var(--border-subtle)",
+                        color: "var(--text-primary)",
+                      }}
+                    >
+                      <span>
+                        <span className="block font-medium">{item.title}</span>
+                        <span className="block text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
+                          {when.monthLong} {when.day}, {when.year}
+                        </span>
+                      </span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" style={{ color: "var(--accent)" }} />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ─── SECTION ──────────────────────────────────────────────────────────────────
 interface TeamSectionProps {
   leadership?: Person[];
@@ -384,11 +540,16 @@ export default function TeamSection({ leadership = defaultLeadership, faculty = 
             Board of Directors
           </motion.h2>
           <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-base max-w-2xl mb-2" style={{ color: "var(--text-muted)" }}>
+            className="text-base max-w-2xl mb-8" style={{ color: "var(--text-muted)" }}>
             Governed by the CEOs and leaders of its own ecosystem — the same organizations students work alongside every day.
           </motion.p>
-          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.35 }}
-            className="text-xs mb-10" style={{ color: "var(--text-muted)", opacity: 0.5 }}>Tap any card for background and LinkedIn.</motion.p>
+
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55, delay: 0.15 }}>
+            <BoardRecord />
+          </motion.div>
+
+          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
+            className="text-xs mb-6" style={{ color: "var(--text-muted)", opacity: 0.5 }}>Tap any card for background and LinkedIn.</motion.p>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
             {board.map((member, i) => (
@@ -399,19 +560,6 @@ export default function TeamSection({ leadership = defaultLeadership, faculty = 
             ))}
           </div>
 
-          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.6 }}
-            className="mt-8 p-4 rounded-xl border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
-            style={{ background: "var(--bg-card)", borderColor: "var(--border-subtle)" }}
-          >
-            <p className="text-xs" style={{ color: "var(--text-muted)", opacity: 0.6 }}>
-              Board meetings are virtual &amp; open to the public. Next meeting:{" "}
-              <span style={{ color: "var(--accent)", opacity: 1 }}>May 6, 2026 at 1:00 PM</span>
-            </p>
-            <a href="mailto:DARIN.SMITH@d11.org?subject=CSST Board Meeting"
-              className="text-xs font-medium hover:underline flex-shrink-0" style={{ color: "var(--accent)" }}>
-              Email Darin Smith →
-            </a>
-          </motion.div>
         </div>
 
       </div>

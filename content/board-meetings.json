@@ -1,0 +1,13 @@
+{
+  "publicNote": "Meetings are virtual.",
+  "contactEmail": "DARIN.SMITH@d11.org",
+  "meetings": [
+    {
+      "id": "2026-12-10",
+      "date": "2026-12-10",
+      "time": "1:00–2:00 PM",
+      "title": "Board Meeting"
+    }
+  ],
+  "minutes": []
+}
