@@ -43,7 +43,7 @@ const traits = [
     sublabel: "Strengths that go beyond a report card",
     color: "#FB923C",
     description:
-      "Test scores and GPA show part of a student's story. Curiosity, creativity, and problem-solving show the rest, and at CSST those strengths get real opportunities to grow and be recognized.",
+      "Test scores and GPA show part of a student's story. Imagination, creativity, and problem-solving show the rest, and at CSST those strengths get real opportunities to grow and be recognized.",
   },
   {
     icon: Compass,
