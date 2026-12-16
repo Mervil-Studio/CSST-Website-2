@@ -39,11 +39,11 @@ const traits = [
   },
   {
     icon: TrendingUp,
-    label: "The Unconventional Student",
-    sublabel: "Grades didn't tell the story",
+    label: "The Student Who Thinks Differently",
+    sublabel: "Strengths that go beyond a report card",
     color: "#FB923C",
     description:
-      "GPA measures one kind of intelligence. Curiosity, creativity, and the ability to solve a problem nobody has seen before are different measurements entirely — and the ones that actually matter.",
+      "Test scores and GPA show part of a student's story. Curiosity, creativity, and problem-solving show the rest, and at CSST those strengths get real opportunities to grow and be recognized.",
   },
   {
     icon: Compass,
