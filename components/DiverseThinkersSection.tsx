@@ -32,10 +32,10 @@ const traits = [
   {
     icon: Wrench,
     label: "The Hands-On Learner",
-    sublabel: "Has to build it to understand it",
+    sublabel: "Learns best by doing",
     color: "#34D399",
     description:
-      "Lectures never landed. Projects always did. The ability to prototype, break, and rebuild is the real skill. CSST is designed around doing — not watching.",
+      "This student comes alive when they get to build, test, and improve real things. Prototyping, trying again, and rebuilding are skills that last, and at CSST projects and real-world work are at the heart of how students learn.",
   },
   {
     icon: TrendingUp,
