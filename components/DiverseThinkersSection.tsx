@@ -24,10 +24,10 @@ const traits = [
   {
     icon: HelpCircle,
     label: "The Question-Asker",
-    sublabel: "Couldn't stop asking why",
+    sublabel: "Always curious about why",
     color: "#A78BFA",
     description:
-      "Not defiant — genuinely confused why nobody else wanted the reason. Teachers called it disruptive. Every founder alive calls it their most important trait.",
+      "Driven by real curiosity and a love of understanding how things work. That habit of asking \"why\" helps them see what others miss. Many of today's most successful founders say it's their most valuable trait.",
   },
   {
     icon: Wrench,
@@ -47,11 +47,11 @@ const traits = [
   },
   {
     icon: Compass,
-    label: "The One Who Never Quite Fit",
-    sublabel: "Not disengaged. Mis-assigned.",
+    label: "The One Who Thrives in the Right Space",
+    sublabel: "Full of potential, ready to go further",
     color: "#C0C0D0",
     description:
-      "This isn't the kid who doesn't care. It's the kid whose environment was always wrong. Give them the right room and they catch fire. That's what CSST was built to be.",
+      "This student is full of energy and ideas, and they do their best work when learning is active and has a purpose. With hands-on projects, real-world challenges, and room to explore, they come alive. That's how CSST is built to teach.",
   },
 ];
 
